@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orders — ShopEase</title>
+    <link rel="stylesheet" href="/static/styles.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛍</text></svg>">
+</head>
+<body data-page="orders">
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <a href="/" class="navbar-brand">
+                <span class="brand-icon">🛍</span>
+                ShopEase
+            </a>
+            <ul class="navbar-nav" id="navbar-nav">
+                <li><a href="/">Home</a></li>
+                <li><a href="/products">Products</a></li>
+                <li>
+                    <a href="/cart" class="cart-badge">
+                        Cart
+                        <span class="badge" id="cart-badge" style="display:none">0</span>
+                    </a>
+                </li>
+                <div id="auth-nav"></div>
+            </ul>
+            <button class="mobile-menu-btn" onclick="document.getElementById('navbar-nav').classList.toggle('show')">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+            </button>
+        </div>
+    </nav>
+
+    <main class="page-section container">
+        <h1 style="font-size:1.8rem; font-weight:800; letter-spacing:-0.03em; margin-bottom:var(--space-2)">My Orders</h1>
+        <p style="color:var(--text-secondary); margin-bottom:var(--space-2); font-size:0.95rem">
+            View and track your orders
+        </p>
+
+        <!-- Guest order tracking form -->
+        <div class="guest-tracking" id="guest-tracking-form">
+            <h2>Track an Order</h2>
+            <p>Enter the email or phone number you used when placing the order.</p>
+            <form onsubmit="trackOrderByInfo(event)">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="track-email">Email</label>
+                        <input type="email" id="track-email" placeholder="you@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="track-phone">Phone</label>
+                        <input type="tel" id="track-phone" placeholder="+1 234 567 890">
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block btn-lg" id="track-btn">
+                    Track Orders
+                </button>
+            </form>
+        </div>
+
+        <div id="orders-content" style="margin-top:var(--space-8)">
+            <div class="orders-list">
+                <div class="order-card">
+                    <div>
+                        <div class="skeleton skeleton-title"></div>
+                        <div class="skeleton skeleton-text" style="width:200px"></div>
+                    </div>
+                    <div class="skeleton" style="width:100px;height:28px;border-radius:9999px"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>

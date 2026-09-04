@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up — ShopEase</title>
+    <link rel="stylesheet" href="/static/styles.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛍</text></svg>">
+</head>
+<body data-page="register">
+    <nav class="navbar">
+        <div class="container">
+            <a href="/" class="navbar-brand">
+                <span class="brand-icon">🛍</span>
+                ShopEase
+            </a>
+        </div>
+    </nav>
+
+    <main class="auth-page">
+        <div class="auth-card animate-fade-in-up" style="max-width:460px">
+            <h1>Create account</h1>
+            <p class="subtitle">Join ShopEase and start shopping</p>
+
+            <form onsubmit="handleRegister(event)">
+                <div class="form-group">
+                    <label for="username">Username *</label>
+                    <input type="text" id="username" required placeholder="choose a username" autocomplete="username">
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email *</label>
+                    <input type="email" id="email" required placeholder="you@example.com" autocomplete="email">
+                </div>
+
+                <div class="form-group">
+                    <label for="full_name">Full Name</label>
+                    <input type="text" id="full_name" placeholder="Jane Doe" autocomplete="name">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="password">Password *</label>
+                        <input type="password" id="password" required placeholder="min 6 characters" autocomplete="new-password">
+                    </div>
+                    <div class="form-group">
+                        <label for="confirm_password">Confirm *</label>
+                        <input type="password" id="confirm_password" required placeholder="re-enter" autocomplete="new-password">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone (for delivery)</label>
+                    <input type="tel" id="phone" placeholder="+1 234 567 890" autocomplete="tel">
+                </div>
+
+                <div class="form-group">
+                    <label for="address">Address</label>
+                    <input type="text" id="address" placeholder="123 Main St" autocomplete="street-address">
+                </div>
+
+                <div class="form-group">
+                    <label for="city">City</label>
+                    <input type="text" id="city" placeholder="New York" autocomplete="address-level2">
+                </div>
+
+                <button type="submit" id="register-btn" class="btn btn-primary btn-block btn-lg" style="margin-top:var(--space-4)">
+                    Create Account
+                </button>
+            </form>
+
+            <p class="auth-link">
+                Already have an account? <a href="/login">Sign in</a>
+            </p>
+
+            <p style="text-align:center; margin-top:var(--space-4)">
+                <a href="/" class="btn btn-ghost btn-sm">or continue as guest</a>
+            </p>
+        </div>
+    </main>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login — ShopEase</title>
+    <link rel="stylesheet" href="/static/styles.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛍</text></svg>">
+</head>
+<body data-page="login">
+    <nav class="navbar">
+        <div class="container">
+            <a href="/" class="navbar-brand">
+                <span class="brand-icon">🛍</span>
+                ShopEase
+            </a>
+        </div>
+    </nav>
+
+    <main class="auth-page">
+        <div class="auth-card animate-fade-in-up">
+            <h1>Welcome back</h1>
+            <p class="subtitle">Sign in to your account</p>
+
+            <form onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" required placeholder="your username" autocomplete="username">
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" required placeholder="your password" autocomplete="current-password">
+                </div>
+
+                <button type="submit" id="login-btn" class="btn btn-primary btn-block btn-lg" style="margin-top:var(--space-4)">
+                    Sign In
+                </button>
+            </form>
+
+            <p class="auth-link">
+                Don't have an account? <a href="/register">Create one</a>
+            </p>
+
+            <p style="text-align:center; margin-top:var(--space-4)">
+                <a href="/" class="btn btn-ghost btn-sm">or continue as guest</a>
+            </p>
+        </div>
+    </main>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>

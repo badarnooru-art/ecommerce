@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel — ShopEase</title>
+    <link rel="stylesheet" href="/static/styles.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛠</text></svg>">
+</head>
+<body data-page="admin">
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <a href="/" class="navbar-brand">
+                <span class="brand-icon">🛍</span>
+                ShopEase
+            </a>
+            <ul class="navbar-nav" id="navbar-nav">
+                <li><a href="/" >Home</a></li>
+                <li><a href="/admin" class="active">Admin</a></li>
+                <li><a href="/products">Products</a></li>
+                <div id="auth-nav"></div>
+            </ul>
+            <button class="mobile-menu-btn" onclick="document.getElementById('navbar-nav').classList.toggle('show')">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+            </button>
+        </div>
+    </nav>
+
+    <main class="page-section container">
+        <div class="admin-header">
+            <div>
+                <h1 style="font-size:1.8rem; font-weight:800; letter-spacing:-0.03em;">Dashboard</h1>
+                <p style="color:var(--text-secondary); margin-top:var(--space-1); font-size:0.95rem;">Overview of your store performance</p>
+            </div>
+        </div>
+
+        <!-- Stats Cards -->
+        <div class="admin-stats" id="admin-stats">
+            <div class="stat-card skeleton" style="height:120px"></div>
+            <div class="stat-card skeleton" style="height:120px"></div>
+            <div class="stat-card skeleton" style="height:120px"></div>
+            <div class="stat-card skeleton" style="height:120px"></div>
+        </div>
+
+        <!-- Admin Tabs -->
+        <div class="admin-tabs">
+            <button class="admin-tab active" onclick="switchAdminTab('overview', this)">Overview</button>
+            <button class="admin-tab" onclick="switchAdminTab('orders', this)">Orders</button>
+            <button class="admin-tab" onclick="switchAdminTab('users', this)">Users</button>
+            <button class="admin-tab" onclick="switchAdminTab('products', this)">Products</button>
+        </div>
+
+        <!-- Overview Tab -->
+        <div id="admin-tab-overview" class="admin-tab-content active">
+            <div class="admin-grid">
+                <div class="admin-card">
+                    <h3>Orders by Status</h3>
+                    <div id="status-breakdown"></div>
+                </div>
+                <div class="admin-card">
+                    <h3>Top Customers</h3>
+                    <div id="top-customers"></div>
+                </div>
+            </div>
+            <div class="admin-card" style="margin-top:var(--space-6)">
+                <h3>Recent Orders</h3>
+                <div id="recent-orders-table"></div>
+            </div>
+            <div class="admin-card" style="margin-top:var(--space-6)">
+                <h3>Guest Orders</h3>
+                <div id="guest-orders-table"></div>
+            </div>
+        </div>
+
+        <!-- Orders Tab -->
+        <div id="admin-tab-orders" class="admin-tab-content" style="display:none">
+            <div class="admin-card">
+                <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:var(--space-5); flex-wrap:wrap; gap:var(--space-3)">
+                    <h3 style="margin:0">All Orders</h3>
+                    <div class="admin-filter-bar">
+                        <select id="order-status-filter" onchange="filterAdminOrders(this.value)">
+                            <option value="">All Statuses</option>
+                            <option value="pending">Pending</option>
+                            <option value="confirmed">Confirmed</option>
+                            <option value="shipped">Shipped</option>
+                            <option value="out_for_delivery">Out for Delivery</option>
+                            <option value="delivered">Delivered</option>
+                            <option value="cancelled">Cancelled</option>
+                        </select>
+                    </div>
+                </div>
+                <div id="admin-orders-table"></div>
+            </div>
+        </div>
+
+        <!-- Users Tab -->
+        <div id="admin-tab-users" class="admin-tab-content" style="display:none">
+            <div class="admin-card">
+                <h3>All Users</h3>
+                <div id="admin-users-table"></div>
+            </div>
+        </div>
+
+        <!-- Products Tab -->
+        <div id="admin-tab-products" class="admin-tab-content" style="display:none">
+            <div class="admin-card">
+                <h3>All Products</h3>
+                <div id="admin-products-table"></div>
+            </div>
+        </div>
+    </main>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>

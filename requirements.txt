@@ -1,0 +1,15 @@
+# ============================================================
+# SHOPEASE - PYTHON DEPENDENCIES
+# ============================================================
+# WHY these packages?
+# - fastapi: The web framework (modern, fast, easy to learn)
+# - uvicorn: ASGI server to run FastAPI
+# - sqlalchemy: ORM for database operations (write Python instead of SQL)
+# - pydantic: Data validation (auto-validates API requests/responses)
+# - python-multipart: Required for form data handling
+
+fastapi>=0.104.0
+uvicorn>=0.24.0
+sqlalchemy>=2.0.0
+pydantic>=2.0.0
+python-multipart>=0.0.6

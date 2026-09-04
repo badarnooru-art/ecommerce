@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Tracking — ShopEase</title>
+    <link rel="stylesheet" href="/static/styles.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛍</text></svg>">
+</head>
+<body data-page="order-tracking">
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <a href="/" class="navbar-brand">
+                <span class="brand-icon">🛍</span>
+                ShopEase
+            </a>
+            <ul class="navbar-nav" id="navbar-nav">
+                <li><a href="/">Home</a></li>
+                <li><a href="/products">Products</a></li>
+                <li>
+                    <a href="/cart" class="cart-badge">
+                        Cart
+                        <span class="badge" id="cart-badge" style="display:none">0</span>
+                    </a>
+                </li>
+                <div id="auth-nav"></div>
+            </ul>
+            <button class="mobile-menu-btn" onclick="document.getElementById('navbar-nav').classList.toggle('show')">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+            </button>
+        </div>
+    </nav>
+
+    <main class="container page-section">
+        <div style="padding-bottom: var(--space-6); font-size:0.85rem; color:var(--text-tertiary)">
+            <a href="/" style="color:var(--text-tertiary)">Home</a>
+            <span style="margin: 0 var(--space-2)">/</span>
+            <a href="/orders" style="color:var(--text-tertiary)">Orders</a>
+            <span style="margin: 0 var(--space-2)">/</span>
+            <span style="color:var(--text-secondary)">Tracking</span>
+        </div>
+
+        <h1 style="font-size:1.8rem; font-weight:800; letter-spacing:-0.03em; margin-bottom:var(--space-8)">Order Tracking</h1>
+
+        <div id="tracking-content">
+            <div class="tracking-layout">
+                <div>
+                    <div class="tracking-timeline">
+                        <div class="skeleton skeleton-title"></div>
+                        <div class="skeleton skeleton-text" style="height:60px"></div>
+                    </div>
+                </div>
+                <div class="cart-summary">
+                    <div class="skeleton skeleton-title"></div>
+                    <div class="skeleton skeleton-text"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>

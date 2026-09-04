@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopEase</title>
+    <link rel="stylesheet" href="/static/styles.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛍</text></svg>">
+</head>
+<body data-page="home">
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <a href="/" class="navbar-brand">
+                <span class="brand-icon">🛍</span>
+                ShopEase
+            </a>
+            <ul class="navbar-nav" id="navbar-nav">
+                <li><a href="/" class="active">Home</a></li>
+                <li><a href="/products">Products</a></li>
+                <li>
+                    <a href="/cart" class="cart-badge">
+                        Cart
+                        <span class="badge" id="cart-badge" style="display:none">0</span>
+                    </a>
+                </li>
+                <div id="auth-nav"></div>
+            </ul>
+            <button class="mobile-menu-btn" onclick="document.getElementById('navbar-nav').classList.toggle('show')">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+            </button>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content container">
+            <h1>Discover Something<br>Beautiful Today</h1>
+            <p>Curated products, thoughtful design. Shop with ease — no account needed.</p>
+            <a href="/products" class="btn btn-primary btn-lg">Start Shopping</a>
+        </div>
+    </section>
+
+    <main class="page-section container">
+        <h2 style="font-size:1.5rem; font-weight:700; margin-bottom:var(--space-2); letter-spacing:-0.02em">
+            Featured Products
+        </h2>
+        <p style="color:var(--text-secondary); margin-bottom:var(--space-8); font-size:0.95rem">
+            Hand-picked for you
+        </p>
+        <div id="products-grid" class="products-grid">
+            <div class="product-card">
+                <div class="product-image skeleton skeleton-image"></div>
+                <div class="product-info">
+                    <div class="skeleton skeleton-title"></div>
+                    <div class="skeleton skeleton-text"></div>
+                </div>
+            </div>
+        </div>
+        <div style="text-align:center; margin-top:var(--space-10)">
+            <a href="/products" class="btn btn-secondary btn-lg">View All Products</a>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3>🛍 ShopEase</h3>
+                    <p>Curated products, thoughtful design. No fuss, just great shopping.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Shop</h4>
+                    <a href="/products">All Products</a>
+                    <a href="/products">New Arrivals</a>
+                    <a href="/products">Best Sellers</a>
+                </div>
+                <div class="footer-links">
+                    <h4>Account</h4>
+                    <a href="/login">Login</a>
+                    <a href="/register">Sign Up</a>
+                    <a href="/orders">My Orders</a>
+                </div>
+                <div class="footer-links">
+                    <h4>Support</h4>
+                    <a href="/orders">Track Order</a>
+                    <a href="#">Help Center</a>
+                    <a href="#">Contact Us</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 ShopEase. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
